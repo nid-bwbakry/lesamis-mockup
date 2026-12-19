@@ -1,0 +1,36 @@
+{
+  "_hinweis": "Beiträge (Angebote, Aktionen, News). Wird später über die Verwaltung gepflegt. Abgelaufene Beiträge (validUntil in der Vergangenheit) werden automatisch ausgeblendet.",
+  "items": [
+    {
+      "id": "2026-12-weihnachten",
+      "type": "aktion",
+      "title": "Fresh für die Feiertage",
+      "date": "2026-12-10",
+      "validUntil": "2026-12-24",
+      "pinned": true,
+      "text": "Vor Weihnachten wird es voll – sichern Sie sich jetzt Ihren Wunschtermin. Bis 24.12. gibt es zu jeder Kombi eine Bartpflege gratis dazu.",
+      "mediaId": "post-feiertage"
+    },
+    {
+      "id": "2026-schueler",
+      "type": "angebot",
+      "title": "Schüler & Azubis: Montag bis Mittwoch günstiger",
+      "date": "2026-11-20",
+      "validUntil": "",
+      "pinned": false,
+      "text": "Mit gültigem Schüler- oder Azubiausweis zahlen Sie Mo–Mi 2 € weniger auf jeden Haarschnitt.",
+      "mediaId": "post-schueler"
+    },
+    {
+      "id": "2026-silvester",
+      "type": "news",
+      "title": "Öffnungszeiten zwischen den Jahren",
+      "date": "2026-12-01",
+      "validUntil": "2027-01-02",
+      "pinned": false,
+      "text": "Am 24.12. und 31.12. haben wir von 09:00 bis 14:00 Uhr geöffnet. Am 25., 26.12. und 01.01. bleibt der Salon geschlossen.",
+      "mediaId": "post-news"
+    }
+  ],
+  "_offen": "Alle Beispielbeiträge sind Platzhalter und vor Livegang durch echte Inhalte des Salons zu ersetzen."
+}

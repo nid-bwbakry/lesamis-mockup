@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Platzhalterbild: Angebot">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#1c1f24"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<g transform="translate(472.0 176.0) scale(2.56)" fill="none" stroke="#c9ccd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 50 L50 20 H80 V50 L50 80 Z"/><circle cx="66" cy="34" r="5"/></g>
+<text x="50%" y="624.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="48.0" fill="#e6e8eb">Angebot</text>
+<text x="50%" y="696.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25.6" fill="#9aa0a8">Platzhalter – eigenes Salonfoto einsetzen</text>
+</svg>

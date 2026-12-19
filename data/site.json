@@ -1,0 +1,49 @@
+{
+  "_hinweis": "Zentrale Stammdaten. NAP (Name, Adresse, Telefon) muss exakt dem Google-Unternehmensprofil entsprechen.",
+  "name": "Lesamis Friseur",
+  "owner": "Abdul Moneem Amayri",
+  "address": {
+    "street": "Fischzug 1-2",
+    "zip": "38226",
+    "city": "Salzgitter",
+    "district": "Lebenstedt",
+    "country": "DE"
+  },
+  "phoneDisplay": "0176 34624958",
+  "phoneE164": "+4917634624958",
+  "whatsapp": {
+    "number": "4917634624958",
+    "_offen": "Nummer vom Inhaber für den WhatsApp-Empfang final freigeben lassen."
+  },
+  "openingHours": [
+    { "days": "Montag – Samstag", "time": "09:00 – 19:00 Uhr" },
+    { "days": "Sonntag", "time": "geschlossen" }
+  ],
+  "closedWeekdays": [0],
+  "google": {
+    "rating": "4,7",
+    "reviewCount": "über 100",
+    "ratingCheckedOn": "2026-12-16",
+    "_offen": "Bewertung/Anzahl vor Livegang im Google-Profil prüfen. placeId aus dem Google-Unternehmensprofil eintragen.",
+    "placeId": "",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Lesamis+Friseur+Fischzug+1-2+38226+Salzgitter",
+    "writeReviewUrlTemplate": "https://search.google.com/local/writereview?placeid={placeId}"
+  },
+  "hero": {
+    "modern": {
+      "eyebrow": "Friseur in Salzgitter-Lebenstedt",
+      "title": "Frischer Schnitt. Sauberer Fade. Ohne lange Wartezeit.",
+      "text": "Haarschnitt, Bart und Styling am Fischzug 1-2 – Termin in einer Minute per WhatsApp anfragen."
+    },
+    "elegant": {
+      "eyebrow": "Salon am Fischzug · Salzgitter-Lebenstedt",
+      "title": "Handwerk, das man sieht.",
+      "text": "Präzise Haarschnitte, gepflegte Bärte und persönliche Beratung – in ruhiger Atmosphäre mitten in Lebenstedt."
+    }
+  },
+  "about": {
+    "title": "Ihr Friseur am Fischzug in Lebenstedt",
+    "text": "Seit Jahren kommen Kundinnen und Kunden aus Lebenstedt, Fredenberg, Thiede und ganz Salzgitter zu uns – für einen Schnitt, der sitzt, und eine Beratung, die ehrlich ist. Sie finden uns direkt am Fischzug 1-2, gut erreichbar mit Bus und Auto.",
+    "_offen": "Text mit dem Inhaber abstimmen (Gründungsjahr, Team, Besonderheiten, Parkmöglichkeiten)."
+  }
+}

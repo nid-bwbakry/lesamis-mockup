@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Zentrale Bildliste. Zum Austausch nur 'src' (und 'alt') ändern – Layout-Code bleibt unberührt. Platzhalter sind selbst erstellte SVG-Grafiken (frei verwendbar). Stockfotos: Datei lokal in assets/img/ ablegen (kein Hotlinking) und Quelle/Lizenz unten eintragen.",
+  "items": {
+    "hero":              { "src": "assets/img/ph-hero.svg",      "alt": "Friseur bei der Arbeit im Salon Lesamis in Salzgitter-Lebenstedt", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "about":             { "src": "assets/img/ph-salon.svg",     "alt": "Innenansicht des Friseursalons Lesamis am Fischzug 1-2", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-haarschnitt": { "src": "assets/img/ph-schere.svg",  "alt": "Haarschnitt mit Schere und Kamm", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-fade":      { "src": "assets/img/ph-maschine.svg",  "alt": "Fade-Haarschnitt mit Haarschneidemaschine", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-bart":      { "src": "assets/img/ph-bart.svg",      "alt": "Bartpflege und Konturen mit Rasiermesser", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-kombi":     { "src": "assets/img/ph-kombi.svg",     "alt": "Haarschnitt und Bart im Komplettpaket", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-kinder":    { "src": "assets/img/ph-kinder.svg",    "alt": "Kinderhaarschnitt im Salon", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "service-beratung":  { "src": "assets/img/ph-beratung.svg",  "alt": "Persönliche Stilberatung", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "post-feiertage":    { "src": "assets/img/ph-aktion.svg",    "alt": "Aktion zu den Feiertagen", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "post-schueler":     { "src": "assets/img/ph-angebot.svg",   "alt": "Angebot für Schüler und Azubis", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true },
+    "post-news":         { "src": "assets/img/ph-news.svg",      "alt": "Neuigkeiten aus dem Salon", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true }
+  }
+}

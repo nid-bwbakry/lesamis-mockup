@@ -1,0 +1,33 @@
+/* =========================================================
+   Variante A – Modern: frisch, klar, kontrastreich, dynamisch
+   ========================================================= */
+[data-theme="modern"] {
+  --c-bg: #ffffff;
+  --c-bg-alt: #f3f5f4;
+  --c-surface: #ffffff;
+  --c-text: #111318;
+  --c-muted: #565c66;
+  --c-line: #e2e5e8;
+  --c-primary: #0e7c66;       /* Petrol-Grün */
+  --c-primary-contrast: #ffffff;
+  --c-accent: #ffcf3f;        /* Signal-Gelb */
+  --c-header: rgba(255,255,255,.9);
+  --c-hero-bg: #111318;
+  --c-hero-text: #ffffff;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);
+  --fw-display: 800;
+  --tracking-display: -0.025em;
+  --radius-sm: 10px; --radius: 16px; --radius-lg: 24px;
+}
+[data-theme="modern"] .hero { background: radial-gradient(1200px 500px at 85% -10%, rgba(14,124,102,.55), transparent 60%), var(--c-hero-bg); }
+[data-theme="modern"] .hero .eyebrow { color: var(--c-accent); }
+[data-theme="modern"] .hero__title { text-wrap: balance; }
+[data-theme="modern"] .hero__media { position: relative; }
+[data-theme="modern"] .hero__media::after { content: ""; position: absolute; inset: auto -1rem -1rem auto; width: 45%; height: 45%; border-radius: var(--radius-lg); background: var(--c-accent); z-index: -1; }
+[data-theme="modern"] .hero__media img { transform: rotate(-1.2deg); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+[data-theme="modern"] .hero .btn--ghost { color: #fff; }
+[data-theme="modern"] .service-card { border: 0; box-shadow: 0 1px 0 var(--c-line), var(--shadow); }
+[data-theme="modern"] .service-card__price { color: var(--c-primary); }
+[data-theme="modern"] .post-card.is-pinned { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+[data-theme="modern"] .booking-section { background: linear-gradient(180deg, var(--c-bg) 0%, #e9f4f1 100%); }

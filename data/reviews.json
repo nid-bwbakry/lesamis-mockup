@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Kuratierte Kundenstimmen. NUR echte Google-Rezensionen eintragen (Originaltext, Vorname/Initial, Datum, Link). Die Einträge unten sind als Platzhalter markiert und werden im Frontend sichtbar so gekennzeichnet.",
+  "items": [
+    { "placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Hier steht später ein kurzer Auszug aus einer echten Google-Rezension.", "sourceUrl": "" },
+    { "placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Auszug aus einer zweiten echten Google-Rezension – mit Quellenlink zum Google-Profil.", "sourceUrl": "" },
+    { "placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Dritte Kundenstimme. Keine erfundenen Bewertungen veröffentlichen.", "sourceUrl": "" }
+  ]
+}

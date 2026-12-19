@@ -1,0 +1,12 @@
+{
+  "_hinweis": "Leistungen und Preise. Alle Preise sind BEISPIELWERTE und müssen vom Inhaber bestätigt werden (priceConfirmed: true).",
+  "priceConfirmed": false,
+  "items": [
+    { "id": "haarschnitt", "name": "Haarschnitt", "desc": "Waschen, Schneiden, Styling – klassisch oder modern.", "price": "ab 18 €", "duration": "ca. 30 Min.", "mediaId": "service-haarschnitt" },
+    { "id": "fade", "name": "Fade / Maschinenschnitt", "desc": "Skin-, Low- oder High-Fade mit sauberen Übergängen.", "price": "ab 20 €", "duration": "ca. 35 Min.", "mediaId": "service-fade" },
+    { "id": "bart", "name": "Bart & Konturen", "desc": "Bart trimmen, Konturen mit Rasiermesser, Pflege.", "price": "ab 12 €", "duration": "ca. 20 Min.", "mediaId": "service-bart" },
+    { "id": "kombi", "name": "Kombi: Haar + Bart", "desc": "Komplettpaket für einen gepflegten Look.", "price": "ab 28 €", "duration": "ca. 50 Min.", "mediaId": "service-kombi" },
+    { "id": "kinder", "name": "Kinderhaarschnitt", "desc": "Für Kinder bis 12 Jahre – mit Geduld und Ruhe.", "price": "ab 13 €", "duration": "ca. 25 Min.", "mediaId": "service-kinder" },
+    { "id": "beratung", "name": "Typ- & Stilberatung", "desc": "Sie wissen noch nicht, was es werden soll? Wir beraten Sie.", "price": "kostenlos", "duration": "ca. 10 Min.", "mediaId": "service-beratung" }
+  ]
+}

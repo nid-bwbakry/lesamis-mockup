@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Bildnachweise – Lesamis Friseur</title><link rel="stylesheet" href="css/base.css"></head>
+<body><main class="section"><div class="container">
+<h1>Bildnachweise</h1>
+<p>Diese Liste wird aus <code>data/media.json</code> erzeugt (Quelle, Lizenz, Fotograf).</p>
+<ul id="credits"></ul>
+<p><a href="index.html">Zurück zur Startseite</a></p>
+</div></main>
+<script>
+fetch('data/media.json').then(function(r){return r.json();}).then(function(m){
+  var ul=document.getElementById('credits');
+  Object.keys(m.items).forEach(function(k){var i=m.items[k];var li=document.createElement('li');
+    li.textContent=i.alt+' – '+i.source+(i.author?' / '+i.author:'')+' ('+i.license+')';ul.appendChild(li);});
+}).catch(function(){});
+</script></body></html>

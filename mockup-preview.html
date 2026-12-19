@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Mockup-Phase: nicht in Google aufnehmen. Vor Livegang entfernen. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lesamis Friseur – Friseur in Salzgitter-Lebenstedt | Fischzug 1-2</title>
+  <meta name="description" content="Lesamis Friseur am Fischzug 1-2 in 38226 Salzgitter-Lebenstedt: Haarschnitt, Fade, Bart & Styling. Mo–Sa 9–19 Uhr. Termin bequem per WhatsApp anfragen.">
+  <link rel="canonical" href="https://www.DOMAIN-EINTRAGEN.de/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lesamis Friseur – Salzgitter-Lebenstedt">
+  <meta property="og:description" content="Haarschnitt, Fade, Bart & Styling am Fischzug 1-2. Termin per WhatsApp anfragen.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#111318">
+
+  <!-- Keine externen Schriften/CDNs (DSGVO). Schriften später lokal als woff2 einbinden. -->
+  <style>
+/* =========================================================
+   Lesamis – Basis-Layout (Mobile-First)
+   Alle Farben, Schriften, Radien kommen aus Design-Tokens
+   (CSS Custom Properties), die in theme-*.css gesetzt werden.
+   ========================================================= */
+
+:root {
+  /* Fallback-Tokens (= Modern) */
+  --c-bg: #ffffff;
+  --c-bg-alt: #f4f5f7;
+  --c-surface: #ffffff;
+  --c-text: #14161a;
+  --c-muted: #5b616b;
+  --c-line: #e3e5e9;
+  --c-primary: #0e7c66;
+  --c-primary-contrast: #ffffff;
+  --c-accent: #ffcf3f;
+  --c-header: rgba(255,255,255,.92);
+  --c-hero-bg: #111318;
+  --c-hero-text: #ffffff;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);
+  --fw-display: 800;
+  --tracking-display: -0.02em;
+  --tracking-eyebrow: 0.08em;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 8px 28px rgba(16, 20, 28, .08);
+  --space-section: clamp(3.5rem, 8vw, 6.5rem);
+  --container: 1160px;
+  --transition: 180ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+  color: var(--c-text); background: var(--c-bg);
+  transition: background var(--transition), color var(--transition);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--c-primary); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: 1.15; margin: 0 0 .6em; }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+figure { margin: 0; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--c-primary); color: var(--c-primary-contrast); padding: .6rem 1rem; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* ---------- Mockup-Umschalter ---------- */
+.mockup-bar {
+  position: sticky; top: 0; z-index: 60; display: flex; gap: .75rem; align-items: center; justify-content: center;
+  padding: .45rem .75rem; background: #0b0c0f; color: #fff; font: 600 .82rem/1.2 system-ui, sans-serif;
+}
+.mockup-bar__switch { display: inline-flex; background: #23262d; border-radius: 999px; padding: 3px; }
+.mockup-bar__switch button {
+  border: 0; background: transparent; color: #c8ccd3; font: inherit; padding: .4rem .9rem; border-radius: 999px; cursor: pointer;
+}
+.mockup-bar__switch button[aria-pressed="true"] { background: #fff; color: #0b0c0f; }
+
+/* ---------- Header ---------- */
+.site-header { position: sticky; top: 2.3rem; z-index: 50; background: var(--c-header); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-line); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--c-text); }
+.brand__mark { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: var(--radius-sm); background: var(--c-primary); color: var(--c-primary-contrast); font: var(--fw-display) 1.2rem/1 var(--font-display); }
+.brand__text { font: var(--fw-display) 1.25rem/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.brand__text small { font-weight: 400; color: var(--c-muted); font-size: .8em; }
+
+.nav-toggle { width: 2.75rem; height: 2.75rem; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: transparent; cursor: pointer; display: grid; place-items: center; }
+.nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after { display: block; width: 18px; height: 2px; background: var(--c-text); position: relative; content: ""; }
+.nav-toggle__bars::before { position: absolute; top: -6px; } .nav-toggle__bars::after { position: absolute; top: 6px; }
+.site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: .25rem; padding: 1rem 1.25rem 1.25rem; background: var(--c-surface); border-bottom: 1px solid var(--c-line); }
+.site-nav.is-open { display: flex; }
+.site-nav a:not(.btn) { color: var(--c-text); text-decoration: none; padding: .6rem 0; font-weight: 500; }
+@media (min-width: 860px) {
+  .nav-toggle { display: none; }
+  .site-nav { display: flex; position: static; flex-direction: row; align-items: center; gap: 1.6rem; padding: 0; background: none; border: 0; }
+  .site-nav a:not(.btn) { padding: 0; }
+  .site-nav a:not(.btn):hover { color: var(--c-primary); }
+}
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .7rem 1.35rem; border-radius: var(--radius); border: 2px solid transparent; font: 700 1rem/1.1 var(--font-body); text-decoration: none; cursor: pointer; transition: transform var(--transition), background var(--transition), color var(--transition); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--c-primary); color: var(--c-primary-contrast); }
+.btn--primary:hover { filter: brightness(1.08); }
+.btn--ghost { border-color: currentColor; color: inherit; background: transparent; }
+.btn--sm { min-height: 2.4rem; padding: .45rem 1rem; font-size: .92rem; }
+.btn--lg { min-height: 3.4rem; padding: .9rem 1.8rem; font-size: 1.08rem; width: 100%; }
+@media (min-width: 640px) { .btn--lg { width: auto; } }
+
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--c-primary); margin-bottom: .75rem; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--c-hero-bg); color: var(--c-hero-text); overflow: hidden; }
+.hero__inner { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 5.5rem); align-items: center; }
+.hero__title { font-size: clamp(2.2rem, 7vw, 4.2rem); }
+.hero__text { font-size: 1.15rem; max-width: 36rem; opacity: .88; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 2rem; }
+.hero__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem 2.25rem; }
+.hero__facts li { display: flex; flex-direction: column; font-size: .92rem; opacity: .9; }
+.hero__facts strong { font-size: 1.1rem; }
+.hero__media img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: var(--radius-lg); }
+@media (min-width: 900px) { .hero__inner { grid-template-columns: 1.1fr 1fr; } }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--space-section); }
+.section--alt { background: var(--c-bg-alt); }
+.section__head { max-width: 44rem; margin-bottom: 2.5rem; }
+.section__lead { color: var(--c-muted); font-size: 1.1rem; }
+.note { margin-top: 1.25rem; font-size: .88rem; color: var(--c-muted); }
+
+/* Leistungen */
+.services { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.service-card { display: flex; flex-direction: column; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); overflow: hidden; transition: transform var(--transition), box-shadow var(--transition); }
+.service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.service-card__media img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.service-card__body { padding: 1.25rem 1.25rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.service-card__desc { color: var(--c-muted); font-size: .97rem; }
+.service-card__meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: .5rem; border-top: 1px dashed var(--c-line); }
+.service-card__price { font-weight: 800; font-size: 1.15rem; }
+.service-card__duration { color: var(--c-muted); font-size: .88rem; }
+.service-card__cta { margin-top: .9rem; font-weight: 700; text-decoration: none; }
+.service-card__cta::after { content: " →"; }
+
+/* Beiträge */
+.filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.chip { border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); padding: .5rem 1rem; border-radius: 999px; font: 600 .92rem/1 var(--font-body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+.posts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.post-card { background: var(--c-surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-line); display: flex; flex-direction: column; }
+.post-card__media img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.post-card__body { padding: 1.2rem 1.25rem 1.4rem; }
+.post-card__meta { display: flex; gap: .75rem; align-items: center; font-size: .85rem; color: var(--c-muted); margin-bottom: .6rem; }
+.post-card__text { color: var(--c-muted); }
+.post-card__valid { font-size: .85rem; font-weight: 700; color: var(--c-primary); margin: 0; }
+.badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; background: var(--c-bg-alt); color: var(--c-text); }
+.badge--angebot { background: var(--c-primary); color: var(--c-primary-contrast); }
+.badge--aktion { background: var(--c-accent); color: #1a1a1a; }
+.empty { color: var(--c-muted); }
+
+/* Bewertungen */
+.rating-summary { display: grid; gap: 1rem; align-items: center; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--c-bg-alt); margin-bottom: 1.5rem; }
+.rating-summary__score { display: flex; align-items: center; gap: .75rem; }
+.rating-summary__value { font: var(--fw-display) 3rem/1 var(--font-display); }
+.rating-summary__text { margin: 0; color: var(--c-muted); }
+.rating-summary__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (min-width: 860px) { .rating-summary { grid-template-columns: auto 1fr auto; } }
+.stars { color: #f5a524; letter-spacing: .1em; margin: 0; }
+.reviews { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.review-card { position: relative; margin: 0; padding: 1.4rem; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); }
+.review-card__text { margin: .6rem 0 1rem; }
+.review-card__author { font-size: .88rem; color: var(--c-muted); }
+.review-card.is-placeholder { border-style: dashed; }
+.review-card__flag { position: absolute; top: .8rem; right: .8rem; font-size: .7rem; font-weight: 800; text-transform: uppercase; background: #fff3cd; color: #6b4e00; padding: .15rem .5rem; border-radius: 6px; }
+
+/* Split / Über uns */
+.split { display: grid; gap: 2rem; align-items: center; }
+.split__media img { border-radius: var(--radius-lg); aspect-ratio: 3/2; object-fit: cover; width: 100%; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+/* Termin */
+.booking-form { display: grid; gap: 1.1rem; grid-template-columns: 1fr; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: clamp(1.25rem, 4vw, 2.25rem); box-shadow: var(--shadow); }
+@media (min-width: 720px) { .booking-form { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+.field { display: flex; flex-direction: column; gap: .35rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field label, .field legend { font-weight: 700; font-size: .95rem; padding: 0; margin-bottom: .35rem; }
+.field input:not([type="checkbox"]), .field select, .field textarea {
+  font: inherit; color: var(--c-text); background: var(--c-bg); border: 1.5px solid var(--c-line); border-radius: var(--radius-sm); padding: .75rem .85rem; min-height: 3rem; width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary) 22%, transparent); }
+.field input[aria-invalid="true"] { border-color: #c0392b; }
+.field__hint { font-size: .85rem; color: var(--c-muted); margin: 0; }
+.optional { font-weight: 400; color: var(--c-muted); }
+.field--check { flex-direction: row; align-items: flex-start; gap: .75rem; }
+.field--check input { width: 1.3rem; height: 1.3rem; margin-top: .2rem; flex-shrink: 0; accent-color: var(--c-primary); }
+.field--check label { font-weight: 400; font-size: .88rem; color: var(--c-muted); }
+.service-picker { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.service-option { position: relative; cursor: pointer; }
+.service-option input { position: absolute; opacity: 0; inset: 0; }
+.service-option__body { display: flex; flex-direction: column; gap: .15rem; padding: .8rem .9rem; border: 1.5px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-bg); transition: border-color var(--transition), background var(--transition); }
+.service-option__body small { color: var(--c-muted); }
+.service-option input:checked + .service-option__body { border-color: var(--c-primary); background: color-mix(in srgb, var(--c-primary) 10%, var(--c-bg)); }
+.service-option input:focus-visible + .service-option__body { outline: 3px solid var(--c-accent); }
+.form-error { background: #fdecea; color: #8a1c12; border-radius: var(--radius-sm); padding: .8rem 1rem; font-size: .93rem; }
+.form-error ul { margin: 0; padding-left: 1.1rem; }
+.booking-form__submit { display: flex; flex-direction: column; gap: .6rem; }
+.booking-preview { margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--radius); background: var(--c-bg-alt); border-left: 4px solid #25d366; }
+.booking-preview__text { white-space: pre-wrap; font: .95rem/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 0 0 .75rem; }
+
+/* Kontakt */
+.contact { display: grid; gap: 2rem; }
+@media (min-width: 860px) { .contact { grid-template-columns: 1fr 1fr; } }
+.nap { font-style: normal; margin-bottom: 1.5rem; line-height: 1.8; }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.5rem; margin: 0; }
+.hours dd { margin: 0; font-weight: 700; }
+.map-consent { border: 1.5px dashed var(--c-line); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; justify-content: center; min-height: 260px; background: var(--c-surface); }
+
+/* Footer & FAB */
+.site-footer { padding: 2rem 0 5.5rem; font-size: .9rem; color: var(--c-muted); border-top: 1px solid var(--c-line); }
+.site-footer__inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+.site-footer a { color: inherit; }
+.fab { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: inline-flex; align-items: center; gap: .4rem; padding: .9rem 1.3rem; border-radius: 999px; background: #25d366; color: #0b2e17; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+.fab::before { content: "💬"; }
+@media (min-width: 860px) { .fab { display: none; } .site-footer { padding-bottom: 2rem; } }
+.load-error { background: #fdecea; color: #8a1c12; padding: 1rem; margin: 1rem; border-radius: 8px; }
+
+</style>
+  <style>
+/* =========================================================
+   Variante A – Modern: frisch, klar, kontrastreich, dynamisch
+   ========================================================= */
+[data-theme="modern"] {
+  --c-bg: #ffffff;
+  --c-bg-alt: #f3f5f4;
+  --c-surface: #ffffff;
+  --c-text: #111318;
+  --c-muted: #565c66;
+  --c-line: #e2e5e8;
+  --c-primary: #0e7c66;       /* Petrol-Grün */
+  --c-primary-contrast: #ffffff;
+  --c-accent: #ffcf3f;        /* Signal-Gelb */
+  --c-header: rgba(255,255,255,.9);
+  --c-hero-bg: #111318;
+  --c-hero-text: #ffffff;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);
+  --fw-display: 800;
+  --tracking-display: -0.025em;
+  --radius-sm: 10px; --radius: 16px; --radius-lg: 24px;
+}
+[data-theme="modern"] .hero { background: radial-gradient(1200px 500px at 85% -10%, rgba(14,124,102,.55), transparent 60%), var(--c-hero-bg); }
+[data-theme="modern"] .hero .eyebrow { color: var(--c-accent); }
+[data-theme="modern"] .hero__title { text-wrap: balance; }
+[data-theme="modern"] .hero__media { position: relative; }
+[data-theme="modern"] .hero__media::after { content: ""; position: absolute; inset: auto -1rem -1rem auto; width: 45%; height: 45%; border-radius: var(--radius-lg); background: var(--c-accent); z-index: -1; }
+[data-theme="modern"] .hero__media img { transform: rotate(-1.2deg); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+[data-theme="modern"] .hero .btn--ghost { color: #fff; }
+[data-theme="modern"] .service-card { border: 0; box-shadow: 0 1px 0 var(--c-line), var(--shadow); }
+[data-theme="modern"] .service-card__price { color: var(--c-primary); }
+[data-theme="modern"] .post-card.is-pinned { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+[data-theme="modern"] .booking-section { background: linear-gradient(180deg, var(--c-bg) 0%, #e9f4f1 100%); }
+
+</style>
+  <style>
+/* =========================================================
+   Variante B – Elegant-klassisch: ruhig, hochwertig, edel
+   Schriften: Serif-Systemstack. Für Livebetrieb z. B. „Cormorant Garamond“
+   lokal als woff2 hosten (kein Google-Fonts-CDN wegen DSGVO).
+   ========================================================= */
+[data-theme="elegant"] {
+  --c-bg: #f7f3ec;            /* Elfenbein */
+  --c-bg-alt: #efe8dc;
+  --c-surface: #fbf8f3;
+  --c-text: #1d1a16;
+  --c-muted: #6a6157;
+  --c-line: #dcd2c2;
+  --c-primary: #8a6a2f;       /* Messing / Altgold */
+  --c-primary-contrast: #fbf8f3;
+  --c-accent: #b8955a;
+  --c-header: rgba(247,243,236,.94);
+  --c-hero-bg: #16130f;       /* tiefes Espresso */
+  --c-hero-text: #f3ece0;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Didot", "Bodoni 72", "Playfair Display", "Times New Roman", Georgia, serif;
+  --fw-display: 500;
+  --tracking-display: 0.005em;
+  --tracking-eyebrow: 0.28em;
+  --radius-sm: 2px; --radius: 2px; --radius-lg: 2px;
+  --shadow: 0 14px 40px rgba(40, 30, 15, .08);
+  --space-section: clamp(4.5rem, 10vw, 8rem);
+}
+[data-theme="elegant"] .eyebrow { font-family: var(--font-body); font-weight: 400; font-size: .78rem; color: var(--c-accent); }
+[data-theme="elegant"] .eyebrow::before, [data-theme="elegant"] .eyebrow::after { content: "—"; margin: 0 .6em; opacity: .7; }
+[data-theme="elegant"] .section__head { text-align: center; margin-inline: auto; }
+[data-theme="elegant"] h2 { font-style: italic; }
+[data-theme="elegant"] .brand__mark { border-radius: 50%; background: transparent; border: 1px solid var(--c-primary); color: var(--c-primary); font-style: italic; }
+[data-theme="elegant"] .brand__text { letter-spacing: .12em; text-transform: uppercase; font-size: 1.05rem; }
+[data-theme="elegant"] .btn { font-family: var(--font-body); font-weight: 400; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; }
+[data-theme="elegant"] .btn--lg { font-size: .92rem; }
+
+/* Hero: zentriert, ruhig, Bild als gedämpfter Hintergrund */
+[data-theme="elegant"] .hero { position: relative; isolation: isolate; }
+[data-theme="elegant"] .hero__inner { grid-template-columns: 1fr; text-align: center; min-height: 78vh; place-content: center; position: static; }
+[data-theme="elegant"] .hero__media { position: absolute; inset: 0; z-index: 0; }
+[data-theme="elegant"] .hero__media img { width: 100%; object-fit: cover; }
+[data-theme="elegant"] .hero__media img { height: 100%; aspect-ratio: auto; border-radius: 0; opacity: .28; filter: sepia(.35) grayscale(.3); }
+/* Platzhalter-Grafik im elegant-Hero ausblenden; echte Fotos erscheinen gedämpft (.28) */
+[data-theme="elegant"] .hero__media img[data-placeholder] { opacity: 0; }
+[data-theme="elegant"] .hero__content { max-width: 46rem; margin-inline: auto; position: relative; z-index: 1; }
+[data-theme="elegant"] .hero__title { font-size: clamp(2.6rem, 8vw, 5rem); font-style: italic; }
+[data-theme="elegant"] .hero__text { margin-inline: auto; }
+[data-theme="elegant"] .hero__actions, [data-theme="elegant"] .hero__facts { justify-content: center; }
+[data-theme="elegant"] .hero__facts { border-top: 1px solid rgba(243,236,224,.2); padding-top: 1.5rem; }
+[data-theme="elegant"] .hero .btn--ghost { color: var(--c-hero-text); }
+[data-theme="elegant"] .hero .btn--primary { background: var(--c-accent); color: #16130f; }
+
+/* Leistungen als ruhige Preisliste statt Karten */
+[data-theme="elegant"] .services { grid-template-columns: 1fr; gap: 0; max-width: 52rem; margin-inline: auto; }
+@media (min-width: 860px) { [data-theme="elegant"] .services { grid-template-columns: 1fr 1fr; column-gap: 3.5rem; } }
+[data-theme="elegant"] .service-card { background: none; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; }
+[data-theme="elegant"] .service-card:hover { transform: none; box-shadow: none; }
+[data-theme="elegant"] .service-card__media { display: none; }
+[data-theme="elegant"] .service-card__body { padding: 1.4rem 0; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; }
+[data-theme="elegant"] .service-card__title { font-size: 1.35rem; font-style: italic; margin: 0; }
+[data-theme="elegant"] .service-card__desc { grid-column: 1 / -1; margin: .3rem 0 0; font-size: .95rem; }
+[data-theme="elegant"] .service-card__meta { grid-column: 2; grid-row: 1; border: 0; margin: 0; padding: 0; flex-direction: column; align-items: flex-end; }
+[data-theme="elegant"] .service-card__price { font-weight: 400; color: var(--c-primary); font-size: 1.2rem; }
+[data-theme="elegant"] .service-card__cta { grid-column: 1 / -1; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
+[data-theme="elegant"] .note { text-align: center; }
+
+[data-theme="elegant"] .filter { justify-content: center; }
+[data-theme="elegant"] .chip { border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid transparent; font-family: var(--font-body); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+[data-theme="elegant"] .chip[aria-pressed="true"] { background: transparent; color: var(--c-primary); border-bottom-color: var(--c-primary); }
+[data-theme="elegant"] .post-card { border: 0; background: transparent; }
+[data-theme="elegant"] .post-card__media img { filter: sepia(.25); }
+[data-theme="elegant"] .post-card__body { padding: 1.25rem 0 0; }
+[data-theme="elegant"] .post-card__title { font-style: italic; font-size: 1.45rem; }
+[data-theme="elegant"] .badge { border-radius: 0; background: transparent; border: 1px solid var(--c-accent); color: var(--c-primary); font-weight: 400; }
+
+[data-theme="elegant"] .rating-summary { background: transparent; border-block: 1px solid var(--c-line); text-align: center; justify-items: center; grid-template-columns: 1fr; }
+[data-theme="elegant"] .rating-summary__value { font-style: italic; }
+[data-theme="elegant"] .stars { color: var(--c-accent); }
+[data-theme="elegant"] .review-card { background: transparent; border: 0; border-left: 1px solid var(--c-accent); padding: .5rem 0 .5rem 1.5rem; }
+[data-theme="elegant"] .review-card__text { font-style: italic; font-size: 1.12rem; }
+
+[data-theme="elegant"] .booking-section { background: var(--c-hero-bg); color: var(--c-hero-text); }
+[data-theme="elegant"] .booking-section .section__lead { color: rgba(243,236,224,.75); }
+[data-theme="elegant"] .booking-form { border-color: rgba(184,149,90,.4); box-shadow: none; color: var(--c-text); max-width: 52rem; margin-inline: auto; }
+[data-theme="elegant"] .booking-preview { max-width: 52rem; margin-inline: auto; color: var(--c-text); border-left-color: var(--c-accent); }
+[data-theme="elegant"] .map-consent { border-style: solid; }
+[data-theme="elegant"] .fab { background: var(--c-accent); color: #16130f; }
+
+</style>
+
+  <!-- Local SEO: strukturierte Daten. NAP exakt wie im Google-Unternehmensprofil. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Lesamis Friseur",
+    "url": "https://www.DOMAIN-EINTRAGEN.de/",
+    "telephone": "+49 176 34624958",
+    "image": "https://www.DOMAIN-EINTRAGEN.de/assets/img/ph-hero.svg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Fischzug 1-2",
+      "postalCode": "38226",
+      "addressLocality": "Salzgitter",
+      "addressRegion": "Niedersachsen",
+      "addressCountry": "DE"
+    },
+    "areaServed": ["Salzgitter", "Salzgitter-Lebenstedt"],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }],
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Lesamis+Friseur+Fischzug+1-2+38226+Salzgitter",
+    "priceRange": "€"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <!-- Mockup-Umschalter (nur für die Designauswahl, wird vor Livegang entfernt) -->
+  <div class="mockup-bar" role="region" aria-label="Design-Vorschau">
+    <span class="mockup-bar__label">Mockup:</span>
+    <div class="mockup-bar__switch" role="group" aria-label="Design wählen">
+      <button type="button" data-set-theme="modern" aria-pressed="true">A · Modern</button>
+      <button type="button" data-set-theme="elegant" aria-pressed="false">B · Elegant-klassisch</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Lesamis Friseur – Startseite">
+        <span class="brand__mark" aria-hidden="true">L</span>
+        <span class="brand__text">Lesamis <small>Friseur</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden">Menü</span><span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#aktuelles">Aktuelles</a>
+        <a href="#bewertungen">Bewertungen</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#termin" class="btn btn--primary btn--sm">Termin anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- START -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow" data-bind="hero.eyebrow">Friseur in Salzgitter-Lebenstedt</p>
+          <h1 class="hero__title" data-bind="hero.title">Lesamis Friseur in Salzgitter-Lebenstedt</h1>
+          <p class="hero__text" data-bind="hero.text"></p>
+          <div class="hero__actions">
+            <a href="#termin" class="btn btn--primary">Termin per WhatsApp anfragen</a>
+            <a href="#leistungen" class="btn btn--ghost">Leistungen &amp; Preise</a>
+          </div>
+          <ul class="hero__facts">
+            <li><strong>Fischzug 1-2</strong><span>38226 Salzgitter</span></li>
+            <li><strong>Mo–Sa</strong><span>09:00–19:00 Uhr</span></li>
+            <li><strong data-bind="google.rating">4,7</strong><span>★ bei Google</span></li>
+          </ul>
+        </div>
+        <figure class="hero__media">
+          <img data-media="hero" alt="" width="1600" height="1000" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEISTUNGEN -->
+    <section class="section" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Leistungen</p>
+          <h2 id="leistungen-title">Haarschnitt, Fade &amp; Bart in Lebenstedt</h2>
+          <p class="section__lead">Ob klassischer Schnitt, präziser Fade oder gepflegter Bart – wir nehmen uns Zeit für Ihren Look.</p>
+        </header>
+        <div class="services" data-render="services"></div>
+        <p class="note" data-render="price-note" hidden>Hinweis: Beispielpreise im Mockup – werden vom Salon bestätigt.</p>
+      </div>
+    </section>
+
+    <!-- AKTUELLES / BEITRÄGE -->
+    <section class="section section--alt" id="aktuelles" aria-labelledby="aktuelles-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Aktuelles</p>
+          <h2 id="aktuelles-title">Angebote, Aktionen &amp; News</h2>
+        </header>
+        <div class="filter" role="group" aria-label="Beiträge filtern">
+          <button type="button" class="chip" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="chip" data-filter="angebot" aria-pressed="false">Angebote</button>
+          <button type="button" class="chip" data-filter="aktion" aria-pressed="false">Aktionen</button>
+          <button type="button" class="chip" data-filter="news" aria-pressed="false">News</button>
+        </div>
+        <div class="posts" data-render="posts" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BEWERTUNGEN -->
+    <section class="section" id="bewertungen" aria-labelledby="bewertungen-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Bewertungen</p>
+          <h2 id="bewertungen-title">Das sagen unsere Kundinnen und Kunden</h2>
+        </header>
+        <div class="rating-summary">
+          <div class="rating-summary__score">
+            <span class="rating-summary__value" data-bind="google.rating">4,7</span>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+          </div>
+          <p class="rating-summary__text"><span data-bind="google.reviewCount">über 100</span> Bewertungen im Google-Unternehmensprofil</p>
+          <div class="rating-summary__actions">
+            <a class="btn btn--ghost" data-href="google.mapsUrl" target="_blank" rel="noopener">Alle Bewertungen auf Google</a>
+            <a class="btn btn--primary" data-href="google.writeReview" target="_blank" rel="noopener">Bewertung schreiben</a>
+          </div>
+        </div>
+        <div class="reviews" data-render="reviews"></div>
+      </div>
+    </section>
+
+    <!-- ÜBER UNS -->
+    <section class="section section--alt" id="salon" aria-labelledby="salon-title">
+      <div class="container split">
+        <figure class="split__media"><img data-media="about" alt="" width="1200" height="800" loading="lazy"></figure>
+        <div class="split__content">
+          <p class="eyebrow">Der Salon</p>
+          <h2 id="salon-title" data-bind="about.title">Ihr Friseur am Fischzug in Lebenstedt</h2>
+          <p data-bind="about.text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMIN -->
+    <section class="section booking-section" id="termin" aria-labelledby="termin-title">
+      <div class="container booking">
+        <header class="section__head">
+          <p class="eyebrow">Termin</p>
+          <h2 id="termin-title">Termin anfragen – per WhatsApp</h2>
+          <p class="section__lead">Formular ausfüllen, absenden, fertig: Ihre Anfrage öffnet sich als vorbereitete WhatsApp-Nachricht an den Salon. Wir bestätigen Ihren Termin persönlich.</p>
+        </header>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <fieldset class="field field--full">
+            <legend>Welche Leistung?</legend>
+            <div class="service-picker" data-render="service-options"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="b-date">Wunschtag</label>
+            <input type="date" id="b-date" name="date" required>
+            <p class="field__hint" id="b-date-hint">Mo–Sa, sonntags geschlossen</p>
+          </div>
+
+          <div class="field">
+            <label for="b-time">Wunschzeit</label>
+            <select id="b-time" name="time" required>
+              <option value="">Bitte wählen</option>
+              <option>Vormittag (09–12 Uhr)</option>
+              <option>Mittag (12–15 Uhr)</option>
+              <option>Nachmittag (15–19 Uhr)</option>
+              <option>Egal – nächster freier Termin</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-name">Ihr Name</label>
+            <input type="text" id="b-name" name="name" autocomplete="given-name" required maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="b-phone">Rückrufnummer <span class="optional">(optional)</span></label>
+            <input type="tel" id="b-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30">
+          </div>
+
+          <div class="field field--full">
+            <label for="b-note">Nachricht <span class="optional">(optional)</span></label>
+            <textarea id="b-note" name="note" rows="3" maxlength="300" placeholder="z. B. „Gerne bei …“ oder „Zwei Personen“"></textarea>
+          </div>
+
+          <div class="field field--full field--check">
+            <input type="checkbox" id="b-consent" name="consent" required>
+            <label for="b-consent">
+              Ich bin einverstanden, dass meine Angaben über <strong>WhatsApp</strong> (Anbieter: WhatsApp Ireland Ltd. / Meta) an Lesamis Friseur übermittelt werden, um meine Terminanfrage zu bearbeiten. Die Nachricht wird erst gesendet, wenn ich sie in WhatsApp selbst abschicke. Diese Webseite speichert keine Formulardaten. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </label>
+          </div>
+
+          <div class="form-error field--full" role="alert" aria-live="assertive" hidden></div>
+
+          <div class="booking-form__submit field--full">
+            <button type="submit" class="btn btn--primary btn--lg">Anfrage in WhatsApp öffnen</button>
+            <p class="field__hint">Kein WhatsApp? Rufen Sie uns an: <a data-href="tel" data-bind="phoneDisplay">0176 34624958</a></p>
+          </div>
+        </form>
+
+        <div class="booking-preview" id="booking-preview" hidden>
+          <h3>Ihre Nachricht an den Salon</h3>
+          <pre class="booking-preview__text" id="booking-preview-text"></pre>
+          <p class="field__hint">Falls WhatsApp sich nicht geöffnet hat: <a id="booking-preview-link" target="_blank" rel="noopener">hier tippen</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section section--alt" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt &amp; Anfahrt</p>
+          <h2 id="kontakt-title">Lesamis Friseur in Salzgitter</h2>
+          <address class="nap">
+            <strong>Lesamis Friseur</strong><br>
+            Fischzug 1-2<br>
+            38226 Salzgitter (Lebenstedt)<br>
+            Telefon/WhatsApp: <a data-href="tel" data-bind="phoneDisplay">0176 34624958</a>
+          </address>
+          <h3>Öffnungszeiten</h3>
+          <dl class="hours" data-render="hours"></dl>
+        </div>
+        <div class="map-consent" id="map-consent">
+          <p><strong>Karte anzeigen?</strong></p>
+          <p>Beim Laden der Karte werden Daten (u. a. Ihre IP-Adresse) an Google übertragen.</p>
+          <div class="map-consent__actions">
+            <a class="btn btn--ghost" data-href="google.mapsUrl" target="_blank" rel="noopener">Route in Google Maps öffnen</a>
+          </div>
+          <p class="field__hint">Mockup: Die eingebettete Karte wird im Livebetrieb erst nach Klick (2-Klick-Lösung) geladen.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year></span> Lesamis Friseur · Fischzug 1-2 · 38226 Salzgitter</p>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></nav>
+    </div>
+  </footer>
+
+  <a href="#termin" class="fab" aria-label="Termin anfragen">Termin</a>
+<script>window.LESAMIS_INLINE = {"site": {"_hinweis": "Zentrale Stammdaten. NAP (Name, Adresse, Telefon) muss exakt dem Google-Unternehmensprofil entsprechen.", "name": "Lesamis Friseur", "owner": "Abdul Moneem Amayri", "address": {"street": "Fischzug 1-2", "zip": "38226", "city": "Salzgitter", "district": "Lebenstedt", "country": "DE"}, "phoneDisplay": "0176 34624958", "phoneE164": "+4917634624958", "whatsapp": {"number": "4917634624958", "_offen": "Nummer vom Inhaber für den WhatsApp-Empfang final freigeben lassen."}, "openingHours": [{"days": "Montag – Samstag", "time": "09:00 – 19:00 Uhr"}, {"days": "Sonntag", "time": "geschlossen"}], "closedWeekdays": [0], "google": {"rating": "4,7", "reviewCount": "über 100", "ratingCheckedOn": "2026-12-16", "_offen": "Bewertung/Anzahl vor Livegang im Google-Profil prüfen. placeId aus dem Google-Unternehmensprofil eintragen.", "placeId": "", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Lesamis+Friseur+Fischzug+1-2+38226+Salzgitter", "writeReviewUrlTemplate": "https://search.google.com/local/writereview?placeid={placeId}"}, "hero": {"modern": {"eyebrow": "Friseur in Salzgitter-Lebenstedt", "title": "Frischer Schnitt. Sauberer Fade. Ohne lange Wartezeit.", "text": "Haarschnitt, Bart und Styling am Fischzug 1-2 – Termin in einer Minute per WhatsApp anfragen."}, "elegant": {"eyebrow": "Salon am Fischzug · Salzgitter-Lebenstedt", "title": "Handwerk, das man sieht.", "text": "Präzise Haarschnitte, gepflegte Bärte und persönliche Beratung – in ruhiger Atmosphäre mitten in Lebenstedt."}}, "about": {"title": "Ihr Friseur am Fischzug in Lebenstedt", "text": "Seit Jahren kommen Kundinnen und Kunden aus Lebenstedt, Fredenberg, Thiede und ganz Salzgitter zu uns – für einen Schnitt, der sitzt, und eine Beratung, die ehrlich ist. Sie finden uns direkt am Fischzug 1-2, gut erreichbar mit Bus und Auto.", "_offen": "Text mit dem Inhaber abstimmen (Gründungsjahr, Team, Besonderheiten, Parkmöglichkeiten)."}}, "services": {"_hinweis": "Leistungen und Preise. Alle Preise sind BEISPIELWERTE und müssen vom Inhaber bestätigt werden (priceConfirmed: true).", "priceConfirmed": false, "items": [{"id": "haarschnitt", "name": "Haarschnitt", "desc": "Waschen, Schneiden, Styling – klassisch oder modern.", "price": "ab 18 €", "duration": "ca. 30 Min.", "mediaId": "service-haarschnitt"}, {"id": "fade", "name": "Fade / Maschinenschnitt", "desc": "Skin-, Low- oder High-Fade mit sauberen Übergängen.", "price": "ab 20 €", "duration": "ca. 35 Min.", "mediaId": "service-fade"}, {"id": "bart", "name": "Bart & Konturen", "desc": "Bart trimmen, Konturen mit Rasiermesser, Pflege.", "price": "ab 12 €", "duration": "ca. 20 Min.", "mediaId": "service-bart"}, {"id": "kombi", "name": "Kombi: Haar + Bart", "desc": "Komplettpaket für einen gepflegten Look.", "price": "ab 28 €", "duration": "ca. 50 Min.", "mediaId": "service-kombi"}, {"id": "kinder", "name": "Kinderhaarschnitt", "desc": "Für Kinder bis 12 Jahre – mit Geduld und Ruhe.", "price": "ab 13 €", "duration": "ca. 25 Min.", "mediaId": "service-kinder"}, {"id": "beratung", "name": "Typ- & Stilberatung", "desc": "Sie wissen noch nicht, was es werden soll? Wir beraten Sie.", "price": "kostenlos", "duration": "ca. 10 Min.", "mediaId": "service-beratung"}]}, "posts": {"_hinweis": "Beiträge (Angebote, Aktionen, News). Wird später über die Verwaltung gepflegt. Abgelaufene Beiträge (validUntil in der Vergangenheit) werden automatisch ausgeblendet.", "items": [{"id": "2026-12-weihnachten", "type": "aktion", "title": "Fresh für die Feiertage", "date": "2026-12-10", "validUntil": "2026-12-24", "pinned": true, "text": "Vor Weihnachten wird es voll – sichern Sie sich jetzt Ihren Wunschtermin. Bis 24.12. gibt es zu jeder Kombi eine Bartpflege gratis dazu.", "mediaId": "post-feiertage"}, {"id": "2026-schueler", "type": "angebot", "title": "Schüler & Azubis: Montag bis Mittwoch günstiger", "date": "2026-11-20", "validUntil": "", "pinned": false, "text": "Mit gültigem Schüler- oder Azubiausweis zahlen Sie Mo–Mi 2 € weniger auf jeden Haarschnitt.", "mediaId": "post-schueler"}, {"id": "2026-silvester", "type": "news", "title": "Öffnungszeiten zwischen den Jahren", "date": "2026-12-01", "validUntil": "2027-01-02", "pinned": false, "text": "Am 24.12. und 31.12. haben wir von 09:00 bis 14:00 Uhr geöffnet. Am 25., 26.12. und 01.01. bleibt der Salon geschlossen.", "mediaId": "post-news"}], "_offen": "Alle Beispielbeiträge sind Platzhalter und vor Livegang durch echte Inhalte des Salons zu ersetzen."}, "reviews": {"_hinweis": "Kuratierte Kundenstimmen. NUR echte Google-Rezensionen eintragen (Originaltext, Vorname/Initial, Datum, Link). Die Einträge unten sind als Platzhalter markiert und werden im Frontend sichtbar so gekennzeichnet.", "items": [{"placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Hier steht später ein kurzer Auszug aus einer echten Google-Rezension.", "sourceUrl": ""}, {"placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Auszug aus einer zweiten echten Google-Rezension – mit Quellenlink zum Google-Profil.", "sourceUrl": ""}, {"placeholder": true, "author": "Vorname N.", "stars": 5, "date": "", "text": "Platzhalter: Dritte Kundenstimme. Keine erfundenen Bewertungen veröffentlichen.", "sourceUrl": ""}]}, "media": {"_hinweis": "Zentrale Bildliste. Zum Austausch nur 'src' (und 'alt') ändern – Layout-Code bleibt unberührt. Platzhalter sind selbst erstellte SVG-Grafiken (frei verwendbar). Stockfotos: Datei lokal in assets/img/ ablegen (kein Hotlinking) und Quelle/Lizenz unten eintragen.", "items": {"hero": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDEwMDAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUGxhdHpoYWx0ZXJiaWxkOiBMZXNhbWlzIEZyaXNldXIiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTNmNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzFmMjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iMTAwMCIgZmlsbD0idXJsKCNnKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NDAuMCAyMjAuMCkgc2NhbGUoMy4yKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMzUiIGN5PSI3MCIgcj0iMTAiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjcwIiByPSIxMCIvPjxwYXRoIGQ9Ik00MSA2MiBMNzAgMjAgTTU5IDYyIEwzMCAyMCIvPjwvZz4KPHRleHQgeD0iNTAlIiB5PSI3ODAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjYwLjAiIGZpbGw9IiNlNmU4ZWIiPkxlc2FtaXMgRnJpc2V1cjwvdGV4dD4KPHRleHQgeD0iNTAlIiB5PSI4NzAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyLjAiIGZpbGw9IiM5YWEwYTgiPlBsYXR6aGFsdGVyIOKAkyBlaWdlbmVzIFNhbG9uZm90byBlaW5zZXR6ZW48L3RleHQ+Cjwvc3ZnPg==", "alt": "Friseur bei der Arbeit im Salon Lesamis in Salzgitter-Lebenstedt", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "about": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IFNhbG9uIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EzZjQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWMxZjI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzIuMCAxNzYuMCkgc2NhbGUoMi41NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5Y2NkMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQ1IiByeD0iNCIvPjxwYXRoIGQ9Ik01MCA2NSB2MTUgTTM1IDg1IGgzMCIvPjwvZz4KPHRleHQgeD0iNTAlIiB5PSI2MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4LjAiIGZpbGw9IiNlNmU4ZWIiPlNhbG9uPC90ZXh0Pgo8dGV4dCB4PSI1MCUiIHk9IjY5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUuNiIgZmlsbD0iIzlhYTBhOCI+UGxhdHpoYWx0ZXIg4oCTIGVpZ2VuZXMgU2Fsb25mb3RvIGVpbnNldHplbjwvdGV4dD4KPC9zdmc+", "alt": "Innenansicht des Friseursalons Lesamis am Fischzug 1-2", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-haarschnitt": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEhhYXJzY2huaXR0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EzZjQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWMxZjI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzIuMCAxNzYuMCkgc2NhbGUoMi41NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5Y2NkMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjM1IiBjeT0iNzAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iNjUiIGN5PSI3MCIgcj0iMTAiLz48cGF0aCBkPSJNNDEgNjIgTDcwIDIwIE01OSA2MiBMMzAgMjAiLz48L2c+Cjx0ZXh0IHg9IjUwJSIgeT0iNjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OC4wIiBmaWxsPSIjZTZlOGViIj5IYWFyc2Nobml0dDwvdGV4dD4KPHRleHQgeD0iNTAlIiB5PSI2OTYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1LjYiIGZpbGw9IiM5YWEwYTgiPlBsYXR6aGFsdGVyIOKAkyBlaWdlbmVzIFNhbG9uZm90byBlaW5zZXR6ZW48L3RleHQ+Cjwvc3ZnPg==", "alt": "Haarschnitt mit Schere und Kamm", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-fade": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEZhZGUiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTNmNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzFmMjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Mi4wIDE3Ni4wKSBzY2FsZSgyLjU2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzgiIHk9IjIwIiB3aWR0aD0iMjQiIGhlaWdodD0iNjAiIHJ4PSI4Ii8+PHBhdGggZD0iTTM4IDMwIGgyNCBNNDQgMjAgdi02IE01MCAyMCB2LTYgTTU2IDIwIHYtNiIvPjwvZz4KPHRleHQgeD0iNTAlIiB5PSI2MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4LjAiIGZpbGw9IiNlNmU4ZWIiPkZhZGU8L3RleHQ+Cjx0ZXh0IHg9IjUwJSIgeT0iNjk2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNS42IiBmaWxsPSIjOWFhMGE4Ij5QbGF0emhhbHRlciDigJMgZWlnZW5lcyBTYWxvbmZvdG8gZWluc2V0emVuPC90ZXh0Pgo8L3N2Zz4=", "alt": "Fade-Haarschnitt mit Haarschneidemaschine", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-bart": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEJhcnQiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTNmNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzFmMjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Mi4wIDE3Ni4wKSBzY2FsZSgyLjU2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI1IDM1IFEyNSA4MCA1MCA4NSBRNzUgODAgNzUgMzUgUTYyIDU1IDUwIDUwIFEzOCA1NSAyNSAzNSBaIi8+PC9nPgo8dGV4dCB4PSI1MCUiIHk9IjYyNC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDguMCIgZmlsbD0iI2U2ZThlYiI+QmFydDwvdGV4dD4KPHRleHQgeD0iNTAlIiB5PSI2OTYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1LjYiIGZpbGw9IiM5YWEwYTgiPlBsYXR6aGFsdGVyIOKAkyBlaWdlbmVzIFNhbG9uZm90byBlaW5zZXR6ZW48L3RleHQ+Cjwvc3ZnPg==", "alt": "Bartpflege und Konturen mit Rasiermesser", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-kombi": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEhhYXIgKyBCYXJ0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EzZjQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWMxZjI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzIuMCAxNzYuMCkgc2NhbGUoMi41NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5Y2NkMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjM1IiBjeT0iNzAiIHI9IjgiLz48Y2lyY2xlIGN4PSI1NSIgY3k9IjcwIiByPSI4Ii8+PHBhdGggZD0iTTQwIDYzIEw2MiAyOCBNNTAgNjMgTDI4IDI4Ii8+PHBhdGggZD0iTTYyIDQ1IFE2MiA4MCA3OCA4MiBROTAgNzggOTAgNDUiLz48L2c+Cjx0ZXh0IHg9IjUwJSIgeT0iNjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OC4wIiBmaWxsPSIjZTZlOGViIj5IYWFyICsgQmFydDwvdGV4dD4KPHRleHQgeD0iNTAlIiB5PSI2OTYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1LjYiIGZpbGw9IiM5YWEwYTgiPlBsYXR6aGFsdGVyIOKAkyBlaWdlbmVzIFNhbG9uZm90byBlaW5zZXR6ZW48L3RleHQ+Cjwvc3ZnPg==", "alt": "Haarschnitt und Bart im Komplettpaket", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-kinder": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEtpbmRlciI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhM2Y0NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFjMWYyNCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDcyLjAgMTc2LjApIHNjYWxlKDIuNTYpIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWNjZDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjM4IiByPSIxNiIvPjxwYXRoIGQ9Ik0yNiA4NSBRNTAgNTUgNzQgODUiLz48L2c+Cjx0ZXh0IHg9IjUwJSIgeT0iNjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OC4wIiBmaWxsPSIjZTZlOGViIj5LaW5kZXI8L3RleHQ+Cjx0ZXh0IHg9IjUwJSIgeT0iNjk2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNS42IiBmaWxsPSIjOWFhMGE4Ij5QbGF0emhhbHRlciDigJMgZWlnZW5lcyBTYWxvbmZvdG8gZWluc2V0emVuPC90ZXh0Pgo8L3N2Zz4=", "alt": "Kinderhaarschnitt im Salon", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "service-beratung": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEJlcmF0dW5nIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EzZjQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWMxZjI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjgwMCIgZmlsbD0idXJsKCNnKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NzIuMCAxNzYuMCkgc2NhbGUoMi41NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5Y2NkMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAyNSBoNjAgdjM4IGgtMzAgbC0xNCAxNCB2LTE0IGgtMTYgWiIvPjxwYXRoIGQ9Ik0zMiA0MCBoMzYgTTMyIDUwIGgyNCIvPjwvZz4KPHRleHQgeD0iNTAlIiB5PSI2MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4LjAiIGZpbGw9IiNlNmU4ZWIiPkJlcmF0dW5nPC90ZXh0Pgo8dGV4dCB4PSI1MCUiIHk9IjY5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUuNiIgZmlsbD0iIzlhYTBhOCI+UGxhdHpoYWx0ZXIg4oCTIGVpZ2VuZXMgU2Fsb25mb3RvIGVpbnNldHplbjwvdGV4dD4KPC9zdmc+", "alt": "Persönliche Stilberatung", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "post-feiertage": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEFrdGlvbiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhM2Y0NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFjMWYyNCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDcyLjAgMTc2LjApIHNjYWxlKDIuNTYpIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWNjZDEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNTAgMTUgbDkgMjIgMjQgMiAtMTggMTUgNiAyNCAtMjEgLTEzIC0yMSAxMyA2IC0yNCAtMTggLTE1IDI0IC0yIFoiLz48L2c+Cjx0ZXh0IHg9IjUwJSIgeT0iNjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OC4wIiBmaWxsPSIjZTZlOGViIj5Ba3Rpb248L3RleHQ+Cjx0ZXh0IHg9IjUwJSIgeT0iNjk2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNS42IiBmaWxsPSIjOWFhMGE4Ij5QbGF0emhhbHRlciDigJMgZWlnZW5lcyBTYWxvbmZvdG8gZWluc2V0emVuPC90ZXh0Pgo8L3N2Zz4=", "alt": "Aktion zu den Feiertagen", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "post-schueler": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IEFuZ2Vib3QiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTNmNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzFmMjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Mi4wIDE3Ni4wKSBzY2FsZSgyLjU2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDUwIEw1MCAyMCBIODAgVjUwIEw1MCA4MCBaIi8+PGNpcmNsZSBjeD0iNjYiIGN5PSIzNCIgcj0iNSIvPjwvZz4KPHRleHQgeD0iNTAlIiB5PSI2MjQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ4LjAiIGZpbGw9IiNlNmU4ZWIiPkFuZ2Vib3Q8L3RleHQ+Cjx0ZXh0IHg9IjUwJSIgeT0iNjk2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNS42IiBmaWxsPSIjOWFhMGE4Ij5QbGF0emhhbHRlciDigJMgZWlnZW5lcyBTYWxvbmZvdG8gZWluc2V0emVuPC90ZXh0Pgo8L3N2Zz4=", "alt": "Angebot für Schüler und Azubis", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}, "post-news": {"src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGF0emhhbHRlcmJpbGQ6IE5ld3MiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYTNmNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzFmMjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3Mi4wIDE3Ni4wKSBzY2FsZSgyLjU2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzljY2QxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMjIiIHk9IjIwIiB3aWR0aD0iNTYiIGhlaWdodD0iNjAiIHJ4PSI0Ii8+PHBhdGggZD0iTTMyIDM1IGgzNiBNMzIgNDcgaDM2IE0zMiA1OSBoMjQiLz48L2c+Cjx0ZXh0IHg9IjUwJSIgeT0iNjI0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0OC4wIiBmaWxsPSIjZTZlOGViIj5OZXdzPC90ZXh0Pgo8dGV4dCB4PSI1MCUiIHk9IjY5Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUuNiIgZmlsbD0iIzlhYTBhOCI+UGxhdHpoYWx0ZXIg4oCTIGVpZ2VuZXMgU2Fsb25mb3RvIGVpbnNldHplbjwvdGV4dD4KPC9zdmc+", "alt": "Neuigkeiten aus dem Salon", "source": "Eigener Platzhalter", "license": "frei", "author": "", "isPlaceholder": true}}}};</script>
+<script>
+/* Lädt Inhalte aus /data/*.json. Die Vorschau-Datei (mockup-preview.html)
+   bettet dieselben Daten als window.LESAMIS_INLINE ein, damit sie ohne Server läuft. */
+(function () {
+  'use strict';
+  var FILES = ['site', 'services', 'posts', 'reviews', 'media'];
+
+  function load() {
+    if (window.LESAMIS_INLINE) return Promise.resolve(window.LESAMIS_INLINE);
+    return Promise.all(FILES.map(function (name) {
+      return fetch('data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(name + '.json: HTTP ' + r.status);
+        return r.json();
+      });
+    })).then(function (parts) {
+      var data = {};
+      FILES.forEach(function (name, i) { data[name] = parts[i]; });
+      return data;
+    });
+  }
+
+  window.LesamisContent = { load: load };
+})();
+
+</script>
+<script>
+/* Terminanfrage -> vorbefüllte WhatsApp-Nachricht (wa.me Click-to-Chat).
+   Es werden keine Daten auf dem Server gespeichert oder an Dritte gesendet,
+   bis der Kunde die Nachricht in WhatsApp selbst abschickt. */
+(function () {
+  'use strict';
+
+  var WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+  function toLocalISO(d) {
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function parseISO(value) {
+    var p = value.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+
+  function formatDate(value) {
+    var d = parseISO(value);
+    return WEEKDAYS[d.getDay()] + ', ' + d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  function clean(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildMessage(f, salonName) {
+    var lines = [
+      'Hallo ' + salonName + ', ich möchte einen Termin anfragen:',
+      '',
+      '• Leistung: ' + f.services.join(', '),
+      '• Wunschtag: ' + formatDate(f.date),
+      '• Uhrzeit: ' + f.time,
+      '• Name: ' + f.name
+    ];
+    if (f.phone) lines.push('• Rückruf: ' + f.phone);
+    if (f.note) lines.push('• Nachricht: ' + f.note);
+    lines.push('', 'Bitte bestätigen Sie mir den Termin. Danke!');
+    return lines.join('\n');
+  }
+
+  function waLink(number, text) {
+    return 'https://wa.me/' + encodeURIComponent(number) + '?text=' + encodeURIComponent(text);
+  }
+
+  function init(form, site, services) {
+    var dateInput = form.querySelector('#b-date');
+    var errorBox = form.querySelector('.form-error');
+    var preview = document.getElementById('booking-preview');
+    var closed = site.closedWeekdays || [0];
+
+    var today = new Date();
+    dateInput.min = toLocalISO(today);
+    var max = new Date(today); max.setDate(max.getDate() + 90);
+    dateInput.max = toLocalISO(max);
+
+    function readForm() {
+      var fd = new FormData(form);
+      return {
+        services: fd.getAll('service').map(function (id) {
+          var s = services.find(function (x) { return x.id === id; });
+          return s ? s.name : id;
+        }),
+        date: fd.get('date') || '',
+        time: fd.get('time') || '',
+        name: clean(fd.get('name')),
+        phone: clean(fd.get('phone')),
+        note: clean(fd.get('note')),
+        consent: fd.get('consent') === 'on'
+      };
+    }
+
+    function validate(f) {
+      var errors = [];
+      if (!f.services.length) errors.push('Bitte mindestens eine Leistung wählen.');
+      if (!f.date) errors.push('Bitte einen Wunschtag wählen.');
+      else {
+        var d = parseISO(f.date);
+        if (f.date < dateInput.min) errors.push('Der Wunschtag liegt in der Vergangenheit.');
+        else if (closed.indexOf(d.getDay()) !== -1) errors.push('Sonntags ist der Salon geschlossen – bitte Mo–Sa wählen.');
+      }
+      if (!f.time) errors.push('Bitte eine Wunschzeit wählen.');
+      if (f.name.length < 2) errors.push('Bitte Ihren Namen angeben.');
+      if (f.phone && !/^[+0-9 ()/-]{6,30}$/.test(f.phone)) errors.push('Die Rückrufnummer sieht ungültig aus.');
+      if (!f.consent) errors.push('Bitte der Übermittlung per WhatsApp zustimmen.');
+      return errors;
+    }
+
+    function showErrors(errors) {
+      if (!errors.length) { errorBox.hidden = true; errorBox.textContent = ''; return; }
+      errorBox.hidden = false;
+      errorBox.innerHTML = '';
+      var ul = document.createElement('ul');
+      errors.forEach(function (e) { var li = document.createElement('li'); li.textContent = e; ul.appendChild(li); });
+      errorBox.appendChild(ul);
+    }
+
+    dateInput.addEventListener('change', function () {
+      if (!dateInput.value) return;
+      var isClosed = closed.indexOf(parseISO(dateInput.value).getDay()) !== -1;
+      dateInput.setCustomValidity(isClosed ? 'Sonntags geschlossen' : '');
+      dateInput.setAttribute('aria-invalid', isClosed ? 'true' : 'false');
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = readForm();
+      var errors = validate(f);
+      showErrors(errors);
+      if (errors.length) { errorBox.focus && errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+      var text = buildMessage(f, site.name);
+      var url = waLink(site.whatsapp.number, text);
+      document.getElementById('booking-preview-text').textContent = text;
+      document.getElementById('booking-preview-link').href = url;
+      preview.hidden = false;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  window.LesamisBooking = { init: init, buildMessage: buildMessage, waLink: waLink };
+})();
+
+</script>
+<script>
+/* Rendert Inhalte aus den Daten-Dateien und steuert den Mockup-Umschalter. */
+(function () {
+  'use strict';
+
+  var THEMES = ['modern', 'elegant'];
+  var root = document.documentElement;
+  var DATA = null;
+
+  function get(obj, path) {
+    return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, obj);
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function mediaImg(id, opts) {
+    var m = DATA.media.items[id] || {};
+    var img = el('img');
+    img.src = m.src || '';
+    img.alt = m.alt || '';
+    img.loading = (opts && opts.eager) ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.width = 1200; img.height = 800;
+    return img;
+  }
+
+  /* ---------- Theme / Mockup-Umschalter ---------- */
+  function currentTheme() {
+    var p = new URLSearchParams(location.search).get('stil');
+    return THEMES.indexOf(p) !== -1 ? p : 'modern';
+  }
+
+  function setTheme(theme, push) {
+    root.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme));
+    });
+    if (push) {
+      var url = new URL(location.href);
+      url.searchParams.set('stil', theme);
+      history.replaceState(null, '', url);
+    }
+    if (DATA) bindTexts();
+  }
+
+  /* ---------- Bindings ---------- */
+  function bindTexts() {
+    var theme = root.getAttribute('data-theme');
+    var site = DATA.site;
+    var ctx = {
+      hero: site.hero[theme],
+      about: site.about,
+      google: site.google,
+      phoneDisplay: site.phoneDisplay
+    };
+    document.querySelectorAll('[data-bind]').forEach(function (n) {
+      var v = get(ctx, n.dataset.bind);
+      if (v != null) n.textContent = v;
+    });
+  }
+
+  function bindLinks() {
+    var g = DATA.site.google;
+    var links = {
+      'google.mapsUrl': g.mapsUrl,
+      'google.writeReview': g.placeId ? g.writeReviewUrlTemplate.replace('{placeId}', encodeURIComponent(g.placeId)) : g.mapsUrl,
+      'tel': 'tel:' + DATA.site.phoneE164
+    };
+    document.querySelectorAll('[data-href]').forEach(function (a) {
+      if (links[a.dataset.href]) a.href = links[a.dataset.href];
+    });
+    document.querySelectorAll('[data-media]').forEach(function (img) {
+      var m = DATA.media.items[img.dataset.media];
+      if (m) { img.src = m.src; img.alt = m.alt; img.toggleAttribute('data-placeholder', !!m.isPlaceholder); }
+    });
+    document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
+  }
+
+  /* ---------- Sektionen ---------- */
+  function renderServices() {
+    var wrap = document.querySelector('[data-render="services"]');
+    DATA.services.items.forEach(function (s) {
+      var card = el('article', 'service-card');
+      var fig = el('figure', 'service-card__media'); fig.appendChild(mediaImg(s.mediaId)); card.appendChild(fig);
+      var body = el('div', 'service-card__body');
+      body.appendChild(el('h3', 'service-card__title', s.name));
+      body.appendChild(el('p', 'service-card__desc', s.desc));
+      var meta = el('p', 'service-card__meta');
+      meta.appendChild(el('span', 'service-card__price', s.price));
+      meta.appendChild(el('span', 'service-card__duration', s.duration));
+      body.appendChild(meta);
+      var cta = el('a', 'service-card__cta', 'Termin anfragen');
+      cta.href = '#termin';
+      cta.addEventListener('click', function () { preselectService(s.id); });
+      body.appendChild(cta);
+      card.appendChild(body);
+      wrap.appendChild(card);
+    });
+    if (!DATA.services.priceConfirmed) document.querySelector('[data-render="price-note"]').hidden = false;
+  }
+
+  function preselectService(id) {
+    var box = document.querySelector('input[name="service"][value="' + id + '"]');
+    if (box) box.checked = true;
+  }
+
+  var TYPE_LABEL = { angebot: 'Angebot', aktion: 'Aktion', news: 'News' };
+
+  function activePosts() {
+    var today = new Date().toISOString().slice(0, 10);
+    return DATA.posts.items
+      .filter(function (p) { return !p.validUntil || p.validUntil >= today; })
+      .sort(function (a, b) { return (b.pinned - a.pinned) || b.date.localeCompare(a.date); });
+  }
+
+  function renderPosts(filter) {
+    var wrap = document.querySelector('[data-render="posts"]');
+    wrap.innerHTML = '';
+    var list = activePosts().filter(function (p) { return filter === 'alle' || p.type === filter; });
+    if (!list.length) { wrap.appendChild(el('p', 'empty', 'Aktuell keine Beiträge in dieser Kategorie.')); return; }
+    list.forEach(function (p) {
+      var card = el('article', 'post-card post-card--' + p.type + (p.pinned ? ' is-pinned' : ''));
+      var fig = el('figure', 'post-card__media'); fig.appendChild(mediaImg(p.mediaId)); card.appendChild(fig);
+      var body = el('div', 'post-card__body');
+      var meta = el('p', 'post-card__meta');
+      meta.appendChild(el('span', 'badge badge--' + p.type, TYPE_LABEL[p.type] || p.type));
+      var t = el('time', null, new Date(p.date).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' }));
+      t.dateTime = p.date; meta.appendChild(t);
+      body.appendChild(meta);
+      body.appendChild(el('h3', 'post-card__title', p.title));
+      body.appendChild(el('p', 'post-card__text', p.text));
+      if (p.validUntil) body.appendChild(el('p', 'post-card__valid', 'Gültig bis ' + new Date(p.validUntil).toLocaleDateString('de-DE')));
+      card.appendChild(body);
+      wrap.appendChild(card);
+    });
+  }
+
+  function initFilter() {
+    var chips = document.querySelectorAll('[data-filter]');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+        renderPosts(c.dataset.filter);
+      });
+    });
+    renderPosts('alle');
+  }
+
+  function renderReviews() {
+    var wrap = document.querySelector('[data-render="reviews"]');
+    DATA.reviews.items.forEach(function (r) {
+      var card = el('blockquote', 'review-card' + (r.placeholder ? ' is-placeholder' : ''));
+      var stars = el('p', 'stars', '★★★★★'.slice(0, r.stars) + '☆☆☆☆☆'.slice(0, 5 - r.stars));
+      stars.setAttribute('aria-label', r.stars + ' von 5 Sternen');
+      card.appendChild(stars);
+      card.appendChild(el('p', 'review-card__text', '„' + r.text + '“'));
+      var foot = el('footer', 'review-card__author', r.author + (r.date ? ' · ' + r.date : '') + ' · via Google');
+      card.appendChild(foot);
+      if (r.placeholder) card.appendChild(el('span', 'review-card__flag', 'Platzhalter'));
+      wrap.appendChild(card);
+    });
+  }
+
+  function renderHours() {
+    var dl = document.querySelector('[data-render="hours"]');
+    DATA.site.openingHours.forEach(function (h) {
+      dl.appendChild(el('dt', null, h.days));
+      dl.appendChild(el('dd', null, h.time));
+    });
+  }
+
+  function renderServiceOptions() {
+    var wrap = document.querySelector('[data-render="service-options"]');
+    DATA.services.items.forEach(function (s) {
+      var label = el('label', 'service-option');
+      var input = el('input'); input.type = 'checkbox'; input.name = 'service'; input.value = s.id;
+      label.appendChild(input);
+      var span = el('span', 'service-option__body');
+      span.appendChild(el('strong', null, s.name));
+      span.appendChild(el('small', null, s.duration));
+      label.appendChild(span);
+      wrap.appendChild(label);
+    });
+  }
+
+  function initNav() {
+    var btn = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); }
+    });
+  }
+
+  /* ---------- Start ---------- */
+  setTheme(currentTheme(), false);
+  document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.dataset.setTheme, true); });
+  });
+  initNav();
+
+  window.LesamisContent.load().then(function (data) {
+    DATA = data;
+    bindTexts();
+    bindLinks();
+    renderServices();
+    initFilter();
+    renderReviews();
+    renderHours();
+    renderServiceOptions();
+    window.LesamisBooking.init(document.getElementById('booking-form'), data.site, data.services.items);
+  }).catch(function (err) {
+    console.error(err);
+    var main = document.getElementById('main');
+    var box = el('p', 'load-error', 'Inhalte konnten nicht geladen werden. Bitte die Seite über einen Webserver öffnen (z. B. „python3 -m http.server“) oder mockup-preview.html verwenden.');
+    main.insertBefore(box, main.firstChild);
+  });
+})();
+
+</script>
+
+</body>
+</html>

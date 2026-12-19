@@ -1,0 +1,38 @@
+# ENTWURF für Pages CMS (https://pagescms.org) – nur relevant, wenn wir die
+# GitHub-Variante wählen. Beim Einrichten mit der aktuellen Pages-CMS-Doku testen.
+media:
+  input: assets/img
+  output: assets/img
+
+content:
+  - name: posts
+    label: Beiträge (Angebote, Aktionen, News)
+    type: file
+    path: data/posts.json
+    format: json
+    fields:
+      - name: items
+        label: Beiträge
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Kennung, type: string, required: true }
+          - name: type
+            label: Art
+            type: select
+            options: { values: [angebot, aktion, news] }
+          - { name: title, label: Titel, type: string, required: true }
+          - { name: date, label: Datum, type: date }
+          - { name: validUntil, label: Gültig bis (leer = unbegrenzt), type: date }
+          - { name: pinned, label: Oben anheften, type: boolean }
+          - { name: text, label: Text, type: text }
+          - { name: mediaId, label: Bild-Kennung (aus media.json), type: string }
+  - name: media
+    label: Bilder
+    type: file
+    path: data/media.json
+    format: json
+    fields:
+      - name: items
+        type: object
+        fields: []
